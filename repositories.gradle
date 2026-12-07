@@ -1,5 +1,24 @@
 // Add any additional repositories for your dependencies here.
 repositories {
+    // NH-Utilities publishes its dev jar on GitHub Releases; 1.7.0 is
+    // not available under its existing Maven coordinates.
+    exclusiveContent {
+        forRepository {
+            ivy {
+                name = "NH-Utilities GitHub releases"
+                url = uri("https://github.com/Keriils/NH-Utilities/releases/download")
+                patternLayout {
+                    artifact("[revision]/NHUtilities-[revision](-[classifier]).[ext]")
+                }
+                metadataSources {
+                    artifact()
+                }
+            }
+        }
+        filter {
+            includeModule("com.github.Keriils", "NH-Utilities")
+        }
+    }
     mavenLocal()
     maven {
         url = uri("https://jitpack.io")
