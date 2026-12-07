@@ -17,7 +17,7 @@ public class WirelessMultiEnergyCover extends IntDataCover {
     public WirelessMultiEnergyCover(CoverContext context, int voltage, int amp) {
         super(context);
         this.maxAmp = amp;
-        this.transferredEnergyPerOperation = voltage * amp * WirelessNetworkManager.ticks_between_energy_addition;
+        this.transferredEnergyPerOperation = (long) voltage * amp * WirelessNetworkManager.TICKS_BETWEEN_ENERGY_ADDITION;
     }
 
     @Override
@@ -32,7 +32,7 @@ public class WirelessMultiEnergyCover extends IntDataCover {
 
     @Override
     public void doCoverThings(byte aInputRedstone, long aTimer) {
-        if (coverData == 0 || aTimer % WirelessNetworkManager.ticks_between_energy_addition / 2 == 0) {
+        if (coverData == 0 || aTimer % WirelessNetworkManager.TICKS_BETWEEN_ENERGY_ADDITION == 0) {
             tryFetchingEnergy(coveredTile.get());
         }
         coverData = 1;

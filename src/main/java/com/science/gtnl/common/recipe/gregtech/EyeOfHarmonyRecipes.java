@@ -90,7 +90,7 @@ public class EyeOfHarmonyRecipes implements IRecipePool {
                 new ItemStackLong(Materials.QuartzSand.getDust(1), 270182L),
                 new ItemStackLong(Materials.Asbestos.getDust(1), 267491L),
                 new ItemStackLong(Materials.Vyroxeres.getDust(1), 265182L),
-                new ItemStackLong(Materials.Orichalcum.getDust(1), 263918L),
+                new ItemStackLong(Materials.Orikalkum.getDust(1), 263918L),
                 new ItemStackLong(Materials.Glowstone.getDust(1), 262473L),
                 new ItemStackLong(Materials.Diamond.getGems(1), 262105L), },
             new FluidStackLong[] { new FluidStackLong(Materials.Radon.getPlasma(56000000), 56000000L),

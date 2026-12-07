@@ -353,7 +353,7 @@ public class EnergyMonitorCollector {
                 continue;
             }
             BigInteger eut = BigInteger.valueOf(
-                -wirelessCover.transferredEnergyPerOperation / WirelessNetworkManager.ticks_between_energy_addition);
+                -wirelessCover.transferredEnergyPerOperation / WirelessNetworkManager.TICKS_BETWEEN_ENERGY_ADDITION);
             ItemStack coverStack = coverable.getCoverItemAtSide(side);
             EnergyMonitorRowSnapshot row = buildRow(
                 metaTileEntity,

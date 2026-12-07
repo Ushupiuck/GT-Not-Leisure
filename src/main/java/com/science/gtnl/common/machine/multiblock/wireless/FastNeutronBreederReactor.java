@@ -1,5 +1,7 @@
 package com.science.gtnl.common.machine.multiblock.wireless;
 
+import com.science.gtnl.compat.cyclotron.LegacyCyclotron;
+
 import static com.science.gtnl.ScienceNotLeisure.RESOURCE_ROOT_ID;
 import static com.science.gtnl.common.machine.multiMachineBase.MultiMachineBase.CustomHatchElement.ParallelCon;
 
@@ -149,7 +151,7 @@ public class FastNeutronBreederReactor extends WirelessEnergyMultiMachineBase<Fa
         } else if (machineMode == MACHINEMODE_NEUTRON) {
             return GTNLRecipeMaps.ElectricNeutronActivatorRecipes;
         } else {
-            return RecipeMaps.cyclotronRecipes;
+            return LegacyCyclotron.getRecipeMap();
         }
     }
 
@@ -159,7 +161,7 @@ public class FastNeutronBreederReactor extends WirelessEnergyMultiMachineBase<Fa
         return Arrays.asList(
             GTNLRecipeMaps.DecayHastenerRecipes,
             GTNLRecipeMaps.ElectricNeutronActivatorRecipes,
-            RecipeMaps.cyclotronRecipes);
+            LegacyCyclotron.getRecipeMap());
     }
 
     @Override

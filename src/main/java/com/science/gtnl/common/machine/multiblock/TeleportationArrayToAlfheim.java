@@ -523,7 +523,7 @@ public class TeleportationArrayToAlfheim extends MultiMachineBase<TeleportationA
             GTGuiTextures.OVERLAY_BUTTON_MACHINEMODE_DEFAULT,
             GTGuiTextures.OVERLAY_BUTTON_MACHINEMODE_LPF_FLUID,
             GTGuiTextures.OVERLAY_BUTTON_MACHINEMODE_LPF_METAL,
-            GTGuiTextures.OVERLAY_BUTTON_MACHINEMODE_BENDING);
+            GTGuiTextures.OVERLAY_SLOT_BENDER);
     }
 
     @Override

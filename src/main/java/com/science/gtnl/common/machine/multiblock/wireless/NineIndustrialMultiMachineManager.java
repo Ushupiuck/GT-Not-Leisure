@@ -1,5 +1,7 @@
 package com.science.gtnl.common.machine.multiblock.wireless;
 
+import com.science.gtnl.compat.cyclotron.LegacyCyclotron;
+
 import java.util.Collection;
 
 import bartworks.API.recipe.BartWorksRecipeMaps;
@@ -125,7 +127,7 @@ public class NineIndustrialMultiMachineManager {
         RTG(RecipeMaps.rtgFuels),
         THERMALBOILER(RecipeMaps.thermalBoilerRecipes),
         SOLARTOWER(RecipeMaps.solarTowerRecipes),
-        CYCLOTRON(RecipeMaps.cyclotronRecipes),
+        CYCLOTRON(LegacyCyclotron.getRecipeMap()),
         FISHPOND(RecipeMaps.fishPondRecipes),
         CENTRIFUGENONCELL(RecipeMaps.centrifugeNonCellRecipes),
         ELECTROLYZERNONCELL(RecipeMaps.electrolyzerNonCellRecipes),

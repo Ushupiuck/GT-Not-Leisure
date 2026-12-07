@@ -549,7 +549,7 @@ public class HighwayToHell extends WirelessEnergyMultiMachineBase<HighwayToHell>
 
         ItemStack turbine = turbineHolder.getStackInSlot(slot);
         if (MTEHatchTurbine.isValidTurbine(turbine)) {
-            hatch.insertTurbine(turbine.copy());
+            hatch.setInventorySlotContents(0, turbine.copy());
         } else {
             hatch.setInventorySlotContents(0, null);
         }
@@ -567,7 +567,7 @@ public class HighwayToHell extends WirelessEnergyMultiMachineBase<HighwayToHell>
                     turbineHolder.setStackInSlot(slot, hatchTurbine.copy());
                 }
             } else if (MTEHatchTurbine.isValidTurbine(holderTurbine)) {
-                hatch.insertTurbine(holderTurbine.copy());
+                hatch.setInventorySlotContents(0, holderTurbine.copy());
             }
         }
     }

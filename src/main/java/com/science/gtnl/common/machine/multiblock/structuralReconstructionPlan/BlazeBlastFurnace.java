@@ -261,7 +261,7 @@ public class BlazeBlastFurnace extends MultiMachineBase<BlazeBlastFurnace> imple
     @SideOnly(Side.CLIENT)
     @Override
     public SoundResource getActivitySoundLoop() {
-        return SoundResource.GT_MACHINES_ADV_FREEZER_LOOP;
+        return SoundResource.GT_MACHINES_ADV_EBF_LOOP;
     }
 
     @Override

@@ -197,7 +197,7 @@ public class MegaBathTank extends WirelessEnergyMultiMachineBase<MegaBathTank> {
         return new GTNLMultiBlockBaseGui<>(this).withMachineModeIcons(
             GTGuiTextures.OVERLAY_BUTTON_MACHINEMODE_WASHPLANT,
             GTGuiTextures.OVERLAY_BUTTON_MACHINEMODE_SIMPLEWASHER,
-            GTGuiTextures.OVERLAY_BUTTON_MACHINEMODE_CHEMBATH);
+            GTGuiTextures.OVERLAY_BUTTON_MACHINEMODE_IOF_BATH);
     }
 
     @Override

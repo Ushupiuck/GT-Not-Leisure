@@ -466,7 +466,7 @@ public class SpaceMinerRecipes implements IRecipePool {
                 1,
                 ItemUtils.getIntegratedCircuitPlus(3),
                 outputs(
-                    GTUtility.copyAmountUnsafe(20, GTOreDictUnificator.get(OrePrefixes.ore, Materials.Orichalcum, 1)),
+                    GTUtility.copyAmountUnsafe(20, GTOreDictUnificator.get(OrePrefixes.ore, Materials.Orikalkum, 1)),
                     GTUtility.copyAmountUnsafe(80, GTOreDictUnificator.get(OrePrefixes.ore, Materials.Olivine, 1)),
                     GTUtility.copyAmountUnsafe(80, GTOreDictUnificator.get(OrePrefixes.ore, Materials.Vyroxeres, 1)),
                     GTUtility.copyAmountUnsafe(240, GTOreDictUnificator.get(OrePrefixes.ore, Materials.Perlite, 1)),

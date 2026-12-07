@@ -315,7 +315,7 @@ public class AssemblerRecipes implements IRecipePool {
                 GTOreDictUnificator.get(OrePrefixes.circuit, Materials.LuV, 1L),
                 GregtechItemList.Gregtech_Computer_Cube.get(1L))
             .circuit(17)
-            .itemOutputs(GregtechItemList.Industrial_Cryogenic_Freezer.get(1))
+            .itemOutputs(ItemList.CryogenicFreezer.get(1))
             .duration(120)
             .eut(TierEU.RECIPE_LuV)
             .addTo(As);

@@ -252,6 +252,6 @@ public class ColdIceFreezer extends MultiMachineBase<ColdIceFreezer> implements 
     @SideOnly(Side.CLIENT)
     @Override
     public SoundResource getActivitySoundLoop() {
-        return SoundResource.GT_MACHINES_ADV_FREEZER_LOOP;
+        return SoundResource.GT_MACHINES_CRYOGENIC_FREEZER_LOOP;
     }
 }
