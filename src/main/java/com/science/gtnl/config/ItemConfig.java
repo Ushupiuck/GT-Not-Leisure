@@ -64,29 +64,29 @@ public class ItemConfig {
         @DefaultBoolean(true)
         public boolean elainaUnlimitedFlight = true;
 
-        @Comment("Land Skills enchantment ID. Must match client/server; do not change after enchanting saved items")
-        @DefaultInt(230)
+        @Comment("Land Skills enchantment ID. GTNH expanded registry default. Must match client/server; do not change after enchanting saved items")
+        @DefaultInt(2300)
         @RangeInt(min = 0, max = 32767)
         @Sync(false)
-        public int landSkillsEnchantmentId = 230;
+        public int landSkillsEnchantmentId = 2300;
 
-        @Comment("Air Skills enchantment ID. Must match client/server; do not change after enchanting saved items")
-        @DefaultInt(231)
+        @Comment("Air Skills enchantment ID. GTNH expanded registry default. Must match client/server; do not change after enchanting saved items")
+        @DefaultInt(2301)
         @RangeInt(min = 0, max = 32767)
         @Sync(false)
-        public int airSkillsEnchantmentId = 231;
+        public int airSkillsEnchantmentId = 2301;
 
-        @Comment("Hovering enchantment ID. Must match client/server; do not change after enchanting saved items")
-        @DefaultInt(232)
+        @Comment("Hovering enchantment ID. GTNH expanded registry default. Must match client/server; do not change after enchanting saved items")
+        @DefaultInt(2302)
         @RangeInt(min = 0, max = 32767)
         @Sync(false)
-        public int hoveringEnchantmentId = 232;
+        public int hoveringEnchantmentId = 2302;
 
-        @Comment("Seabreeze enchantment ID. Must match client/server; do not change after enchanting saved items")
-        @DefaultInt(233)
+        @Comment("Seabreeze enchantment ID. GTNH expanded registry default. Must match client/server; do not change after enchanting saved items")
+        @DefaultInt(2303)
         @RangeInt(min = 0, max = 32767)
         @Sync(false)
-        public int seabreezeEnchantmentId = 233;
+        public int seabreezeEnchantmentId = 2303;
     }
 
     @Name("elaina_brooch")
