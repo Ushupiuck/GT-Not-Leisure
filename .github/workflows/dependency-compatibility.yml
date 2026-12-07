@@ -1,0 +1,75 @@
+name: Dependency compatibility build
+
+on:
+  push:
+    branches: [dev-290]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile-both:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout GTNotLeisure
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Checkout matching GTNLLib fork
+        uses: actions/checkout@v4
+        with:
+          repository: Ushupiuck/GTNLLib
+          ref: dd992ad27c63faf0d219e60ad3a977e2c15ce3f0
+          path: .gtnllib-build
+          fetch-depth: 0
+
+      - name: Set up Java toolchains
+        uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: |
+            8
+            17
+            21
+            25
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Compile GTNLLib
+        working-directory: .gtnllib-build
+        env:
+          VERSION: '1.1.11'
+          RELEASE_VERSION: '1.1.11'
+        run: |
+          chmod +x gradlew
+          ./gradlew --build-cache --stacktrace setupCIWorkspace
+          ./gradlew --build-cache --stacktrace assemble
+          mapfile -t jars < <(find "$PWD/build/libs" -maxdepth 1 -type f -name '*-dev.jar')
+          if [[ ${#jars[@]} -ne 1 ]]; then
+            printf 'Expected one GTNLLib dev jar, found %s\n' "${#jars[@]}" >&2
+            exit 1
+          fi
+          echo "GTNLLIB_DEV_JAR=${jars[0]}" >> "$GITHUB_ENV"
+
+      - name: Upload GTNLLib build
+        uses: actions/upload-artifact@v4
+        with:
+          name: gtnllib-compatibility
+          path: .gtnllib-build/build/libs/*.jar
+          if-no-files-found: error
+
+      - name: Compile GTNotLeisure against forked GTNLLib
+        run: |
+          chmod +x gradlew
+          ./gradlew --build-cache --stacktrace "-PgtnllibLocalJar=$GTNLLIB_DEV_JAR" setupCIWorkspace
+          ./gradlew --build-cache --stacktrace "-PgtnllibLocalJar=$GTNLLIB_DEV_JAR" assemble
+
+      - name: Upload GTNotLeisure build
+        uses: actions/upload-artifact@v4
+        with:
+          name: gtnl-compatibility
+          path: build/libs/*.jar
+          if-no-files-found: error
