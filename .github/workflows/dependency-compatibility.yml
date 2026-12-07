@@ -22,7 +22,7 @@ jobs:
         with:
           repository: Ushupiuck/GTNLLib
           ref: dd992ad27c63faf0d219e60ad3a977e2c15ce3f0
-          path: .gtnllib-build
+          path: GTNLLib-build
           fetch-depth: 0
 
       - name: Set up Java toolchains
@@ -39,7 +39,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Compile GTNLLib
-        working-directory: .gtnllib-build
+        working-directory: GTNLLib-build
         env:
           VERSION: '1.1.11'
           RELEASE_VERSION: '1.1.11'
@@ -58,7 +58,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: gtnllib-compatibility
-          path: .gtnllib-build/build/libs/*.jar
+          path: GTNLLib-build/build/libs/*.jar
           if-no-files-found: error
 
       - name: Compile GTNotLeisure against forked GTNLLib
