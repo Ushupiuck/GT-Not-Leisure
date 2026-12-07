@@ -572,7 +572,7 @@ public class AssemblingLineRecipes implements IRecipePool {
             51200,
             (int) TierEU.RECIPE_UEV,
             1,
-            new Object[] { ItemList.Hull_MAX.get(32),
+            new Object[] { ItemList.Hull_UHV.get(32),
                 GTOreDictUnificator.get(OrePrefixes.frameGt, Materials.Bedrockium, 32),
                 GTOreDictUnificator.get(OrePrefixes.plateSuperdense, Materials.CosmicNeutronium, 2),
                 GTOreDictUnificator.get(OrePrefixes.gearGtSmall, Materials.CosmicNeutronium, 64),

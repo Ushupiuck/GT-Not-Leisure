@@ -65,7 +65,6 @@ import gregtech.api.util.MultiblockTooltipBuilder;
 import gregtech.api.util.tooltip.TooltipHelper;
 import gregtech.common.gui.modularui.multiblock.base.MTEMultiBlockBaseGui;
 import gtPlusPlus.xmod.gregtech.api.metatileentity.implementations.MTEHatchTurbine;
-import gtPlusPlus.xmod.gregtech.common.tileentities.machines.multi.production.turbines.MTELargerTurbineBaseLegacy;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 
 @IMetaTileEntity.SkipGenerateDescription
@@ -210,7 +209,7 @@ public class HighwayToHell extends WirelessEnergyMultiMachineBase<HighwayToHell>
     private int validTurbineCount() {
         int count = 0;
         for (MTEHatchTurbine hatch : GTUtility.validMTEList(mTurbineHatches)) {
-            if (MTELargerTurbineBaseLegacy.isValidTurbine(hatch.getTurbine())) count++;
+            if (MTEHatchTurbine.isValidTurbine(hatch.getTurbine())) count++;
         }
         return count;
     }
@@ -504,7 +503,7 @@ public class HighwayToHell extends WirelessEnergyMultiMachineBase<HighwayToHell>
             for (int slot = 0; slot < turbineHolder.getSlots(); slot++) {
                 MTEHatchTurbine hatch = slot < mTurbineHatches.size() ? mTurbineHatches.get(slot) : null;
                 ItemStack turbine = hatch == null ? null : hatch.getTurbine();
-                if (!MTELargerTurbineBaseLegacy.isValidTurbine(turbine)) {
+                if (!MTEHatchTurbine.isValidTurbine(turbine)) {
                     turbine = turbineHolder.getStackInSlot(slot);
                 }
                 if (turbine == null || turbine.stackSize <= 0) continue;
@@ -549,7 +548,7 @@ public class HighwayToHell extends WirelessEnergyMultiMachineBase<HighwayToHell>
         if (hatch == null || baseMetaTileEntity == null || baseMetaTileEntity.isClientSide()) return;
 
         ItemStack turbine = turbineHolder.getStackInSlot(slot);
-        if (MTELargerTurbineBaseLegacy.isValidTurbine(turbine)) {
+        if (MTEHatchTurbine.isValidTurbine(turbine)) {
             hatch.insertTurbine(turbine.copy());
         } else {
             hatch.setInventorySlotContents(0, null);
@@ -563,11 +562,11 @@ public class HighwayToHell extends WirelessEnergyMultiMachineBase<HighwayToHell>
 
             ItemStack holderTurbine = turbineHolder.getStackInSlot(slot);
             ItemStack hatchTurbine = hatch.getTurbine();
-            if (MTELargerTurbineBaseLegacy.isValidTurbine(hatchTurbine)) {
+            if (MTEHatchTurbine.isValidTurbine(hatchTurbine)) {
                 if (!GTUtility.areStacksEqual(holderTurbine, hatchTurbine)) {
                     turbineHolder.setStackInSlot(slot, hatchTurbine.copy());
                 }
-            } else if (MTELargerTurbineBaseLegacy.isValidTurbine(holderTurbine)) {
+            } else if (MTEHatchTurbine.isValidTurbine(holderTurbine)) {
                 hatch.insertTurbine(holderTurbine.copy());
             }
         }

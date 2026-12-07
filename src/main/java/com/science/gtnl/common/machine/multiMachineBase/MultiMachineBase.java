@@ -975,7 +975,7 @@ public abstract class MultiMachineBase<T extends MultiMachineBase<T>> extends MT
 
     @Override
     public boolean depleteInput(FluidStack aLiquid, boolean simulate) {
-        return depleteInputQuantity(aLiquid, simulate) >= aLiquid.amount;
+        return aLiquid != null && depleteInputQuantity(aLiquid, simulate) >= GTUtility.getFluidAmount(aLiquid);
     }
 
     /**
@@ -985,7 +985,8 @@ public abstract class MultiMachineBase<T extends MultiMachineBase<T>> extends MT
      * @param simulate Whether to simulate the drain.
      * @return The amount of fluid drained.
      */
-    public int depleteInputQuantity(FluidStack aLiquid, boolean simulate) {
+    @Override
+    public long depleteInputQuantity(FluidStack aLiquid, boolean simulate) {
         if (aLiquid == null) return 0;
 
         FluidStack remaining = aLiquid.copy();
@@ -994,12 +995,13 @@ public abstract class MultiMachineBase<T extends MultiMachineBase<T>> extends MT
             FluidStack drained = inputHatch.drain(ForgeDirection.UNKNOWN, remaining, !simulate);
             if (drained == null || drained.getFluid() != aLiquid.getFluid()) continue;
 
-            if (drained.amount >= remaining.amount) {
-                return aLiquid.amount - remaining.amount + drained.amount;
+            if (GTUtility.getFluidAmount(drained) >= GTUtility.getFluidAmount(remaining)) {
+                return GTUtility.getFluidAmount(aLiquid) - GTUtility.getFluidAmount(remaining)
+                    + GTUtility.getFluidAmount(drained);
             }
-            remaining.amount -= drained.amount;
+            GTUtility.decFluidAmount(remaining, GTUtility.getFluidAmount(drained));
         }
-        return aLiquid.amount - remaining.amount;
+        return GTUtility.getFluidAmount(aLiquid) - GTUtility.getFluidAmount(remaining);
     }
 
     /**

@@ -41,11 +41,11 @@ import com.science.gtnl.utils.enums.ModsItemlist;
 
 import gregtech.api.enums.ItemList;
 import gregtech.api.enums.Materials;
+import gregtech.api.items.ItemShapeExtruder;
 import gregtech.api.util.GTModHandler;
 import gregtech.api.util.GTOreDictUnificator;
 import gregtech.api.util.GTUtility;
 import gregtech.common.items.MetaGeneratedItem01;
-import gtPlusPlus.xmod.gregtech.api.enums.GregtechItemList;
 import gtPlusPlus.xmod.gregtech.common.tileentities.machines.multi.processing.MTEIsaMill;
 import gtPlusPlus.xmod.gregtech.common.tileentities.machines.multi.production.chemplant.MTEChemicalPlant;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
@@ -126,7 +126,7 @@ public class ItemUtils {
         ItemList.Field_Generator_UMV, ItemList.Field_Generator_UXV, ItemList.Field_Generator_MAX };
 
     public static final ItemList[] HULL = { ItemList.Hull_LV, ItemList.Hull_MV, ItemList.Hull_HV, ItemList.Hull_EV,
-        ItemList.Hull_IV, ItemList.Hull_LuV, ItemList.Hull_ZPM, ItemList.Hull_UV, ItemList.Hull_MAX, ItemList.Hull_UEV,
+        ItemList.Hull_IV, ItemList.Hull_LuV, ItemList.Hull_ZPM, ItemList.Hull_UV, ItemList.Hull_UHV, ItemList.Hull_UEV,
         ItemList.Hull_UIV, ItemList.Hull_UMV, ItemList.Hull_UXV, ItemList.Hull_MAXV };
 
     public static final Materials[] CABLE = { Materials.Tin, // LV
@@ -155,8 +155,8 @@ public class ItemUtils {
     public static ItemStack EXTRUDER_SHAPE_BOAT;
 
     static {
-        if (WINDMILL_SHAFT == null) WINDMILL_SHAFT = GregtechItemList.Shape_Extruder_WindmillShaft.get(1);
-        if (MOLD_PELLET == null) MOLD_PELLET = GregtechItemList.Pellet_Mold.get(1);
+        if (WINDMILL_SHAFT == null) WINDMILL_SHAFT = ItemList.Shape_Extruder_Shaft.get(1);
+        if (MOLD_PELLET == null) MOLD_PELLET = ItemList.Shape_Extruder_Pellet.get(1);
         initNHItems();
     }
 
@@ -166,7 +166,7 @@ public class ItemUtils {
         if (MOLD_LEGGINGS == null) MOLD_LEGGINGS = NHCoreItem.MoldLeggings.get(1, null);
         if (MOLD_BOOTS == null) MOLD_BOOTS = NHCoreItem.MoldBoots.get(1, null);
         if (MOLD_MARSHMALLOW == null) MOLD_MARSHMALLOW = NHCoreItem.MarshmallowFormMold.get(1, null);
-        if (EXTRUDER_SHAPE_BOAT == null) EXTRUDER_SHAPE_BOAT = NHCoreItem.ExtruderShapeBoat.get(1, null);
+        if (EXTRUDER_SHAPE_BOAT == null) EXTRUDER_SHAPE_BOAT = ItemList.Shape_Extruder_Boat.get(1);
     }
 
     public static boolean isExtraItem(ItemStack stack) {
@@ -179,6 +179,8 @@ public class ItemUtils {
 
         Item item = stack.getItem();
         int meta = stack.getItemDamage();
+
+        if (item instanceof ItemShapeExtruder) return true;
 
         if (item instanceof MetaGeneratedItem01) {
             return (meta >= 32301 && meta <= 32331) || (meta >= 32350 && meta <= 32377);

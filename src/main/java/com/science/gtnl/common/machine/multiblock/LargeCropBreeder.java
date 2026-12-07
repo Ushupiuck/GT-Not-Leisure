@@ -226,7 +226,7 @@ public class LargeCropBreeder extends MTEExtendedPowerMultiBlockBase<LargeCropBr
             return SimpleCheckRecipeResult.ofFailure("gtnl.crop_requirements");
         }
         FluidStack fertilizer = new FluidStack(CropsNHFluids.enrichedFertilizer, FERTILIZER_PER_PARALLEL * limit);
-        limit = Math.min(limit, depleteInputQuantity(fertilizer, true) / FERTILIZER_PER_PARALLEL);
+        limit = (int) Math.min(limit, depleteInputQuantity(fertilizer, true) / FERTILIZER_PER_PARALLEL);
         if (limit < 1) return SimpleCheckRecipeResult.ofFailure("gtnl.crop_fertilizer");
         int parallels = 1;
         if (mutation == null || !consumesPerParallel(mutation, consume)) parallels = limit;

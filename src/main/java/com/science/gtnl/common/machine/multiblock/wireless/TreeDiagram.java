@@ -831,7 +831,7 @@ public class TreeDiagram extends WirelessEnergyMultiMachineBase<TreeDiagram>
                 long remaining = fluid.amount();
                 while (remaining > 0) {
                     int requested = (int) Math.min(Integer.MAX_VALUE, remaining);
-                    int paid = depleteInputQuantity(
+                    long paid = depleteInputQuantity(
                         new FluidStack(FluidRegistry.getFluid(fluid.fluidName()), requested),
                         false);
                     resourceLedger.prepayFluid(fluid.fluidName(), paid);

@@ -1,6 +1,6 @@
 package com.science.gtnl.common.machine.hatch;
 
-import static gregtech.common.misc.WirelessNetworkManager.number_of_energy_additions;
+import static gregtech.common.misc.WirelessNetworkManager.NUMBER_OF_ENERGY_ADDITIONS;
 
 import java.math.BigInteger;
 import java.util.List;
@@ -127,7 +127,7 @@ public class WirelessSteamEnergyHatch extends CustomFluidHatch {
     @Override
     public void onPreTick(IGregTechTileEntity aBaseMetaTileEntity, long aTick) {
         super.onPreTick(aBaseMetaTileEntity, aTick);
-        if (aBaseMetaTileEntity.isServerSide() && aTick % number_of_energy_additions == 0L) {
+        if (aBaseMetaTileEntity.isServerSide() && aTick % NUMBER_OF_ENERGY_ADDITIONS == 0L) {
             tryFetchingSteam();
         }
     }

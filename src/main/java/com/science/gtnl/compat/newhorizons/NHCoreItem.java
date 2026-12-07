@@ -12,7 +12,6 @@ public enum NHCoreItem {
     ChargedCertusQuartzDust,
     CoinTechnician,
     EngineCore,
-    ExtruderShapeBoat,
     MarshmallowFormMold,
     MoldBoots,
     MoldChestplate,
@@ -33,7 +32,6 @@ public enum NHCoreItem {
             case ChargedCertusQuartzDust -> NHItemList.ChargedCertusQuartzDust;
             case CoinTechnician -> NHItemList.CoinTechnician;
             case EngineCore -> NHItemList.EngineCore;
-            case ExtruderShapeBoat -> NHItemList.ExtruderShapeBoat;
             case MarshmallowFormMold -> NHItemList.MarshmallowFormMold;
             case MoldBoots -> NHItemList.MoldBoots;
             case MoldChestplate -> NHItemList.MoldChestplate;

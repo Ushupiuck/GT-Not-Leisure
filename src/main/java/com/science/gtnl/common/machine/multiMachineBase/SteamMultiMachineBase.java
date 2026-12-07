@@ -752,7 +752,7 @@ public abstract class SteamMultiMachineBase<T extends SteamMultiMachineBase<T>> 
 
     public boolean depleteInput(FluidStack aLiquid, boolean simulate) {
         if (aLiquid == null) return false;
-        return depleteInputQuantity(aLiquid, simulate) >= aLiquid.amount;
+        return depleteInputQuantity(aLiquid, simulate) >= GTUtility.getFluidAmount(aLiquid);
     }
 
     /**
@@ -762,42 +762,43 @@ public abstract class SteamMultiMachineBase<T extends SteamMultiMachineBase<T>> 
      * @param simulate Whether to simulate the drain.
      * @return The amount of fluid drained.
      */
-    public int depleteInputQuantity(FluidStack aLiquid, boolean simulate) {
+    @Override
+    public long depleteInputQuantity(FluidStack aLiquid, boolean simulate) {
         if (aLiquid == null) return 0;
 
         FluidStack remaining = aLiquid.copy();
         for (MTEHatchCustomFluidBase tHatch : GTUtility.validMTEList(mSteamInputFluids)) {
             FluidStack tLiquid = tHatch.getFluid();
             if (tLiquid != null && tLiquid.isFluidEqual(aLiquid)) {
-                FluidStack drained = tHatch.drain(remaining.amount, !simulate);
-                if (drained != null) remaining.amount -= drained.amount;
-                if (remaining.amount <= 0) return aLiquid.amount;
+                FluidStack drained = tHatch.drain((int) Math.min(Integer.MAX_VALUE, GTUtility.getFluidAmount(remaining)), !simulate);
+                if (drained != null) GTUtility.decFluidAmount(remaining, GTUtility.getFluidAmount(drained));
+                if (GTUtility.getFluidAmount(remaining) <= 0) return GTUtility.getFluidAmount(aLiquid);
             }
         }
         for (CustomFluidHatch tHatch : GTUtility.validMTEList(mSteamBigInputFluids)) {
             FluidStack tLiquid = tHatch.getFluid();
             if (tLiquid != null && tLiquid.isFluidEqual(aLiquid)) {
-                FluidStack drained = tHatch.drain(remaining.amount, !simulate);
-                if (drained != null) remaining.amount -= drained.amount;
-                if (remaining.amount <= 0) return aLiquid.amount;
+                FluidStack drained = tHatch.drain((int) Math.min(Integer.MAX_VALUE, GTUtility.getFluidAmount(remaining)), !simulate);
+                if (drained != null) GTUtility.decFluidAmount(remaining, GTUtility.getFluidAmount(drained));
+                if (GTUtility.getFluidAmount(remaining) <= 0) return GTUtility.getFluidAmount(aLiquid);
             }
         }
         for (CustomFluidHatch tHatch : GTUtility.validMTEList(mSteamWirelessInputFluids)) {
             FluidStack tLiquid = tHatch.getFluid();
             if (tLiquid != null && tLiquid.isFluidEqual(aLiquid)) {
-                FluidStack drained = tHatch.drain(remaining.amount, !simulate);
-                if (drained != null) remaining.amount -= drained.amount;
-                if (remaining.amount <= 0) return aLiquid.amount;
+                FluidStack drained = tHatch.drain((int) Math.min(Integer.MAX_VALUE, GTUtility.getFluidAmount(remaining)), !simulate);
+                if (drained != null) GTUtility.decFluidAmount(remaining, GTUtility.getFluidAmount(drained));
+                if (GTUtility.getFluidAmount(remaining) <= 0) return GTUtility.getFluidAmount(aLiquid);
             }
         }
         for (MTEHatchInput tHatch : GTUtility.validMTEList(mInputHatches)) {
             setHatchRecipeMap(tHatch);
             FluidStack drained = tHatch.drain(ForgeDirection.UNKNOWN, remaining, !simulate);
             if (drained == null || drained.getFluid() != aLiquid.getFluid()) continue;
-            remaining.amount -= drained.amount;
-            if (remaining.amount <= 0) return aLiquid.amount;
+            GTUtility.decFluidAmount(remaining, GTUtility.getFluidAmount(drained));
+            if (GTUtility.getFluidAmount(remaining) <= 0) return GTUtility.getFluidAmount(aLiquid);
         }
-        return aLiquid.amount - remaining.amount;
+        return GTUtility.getFluidAmount(aLiquid) - GTUtility.getFluidAmount(remaining);
     }
 
     @Override

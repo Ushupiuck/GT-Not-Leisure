@@ -60,7 +60,7 @@ import gregtech.api.util.IGTHatchAdder;
 import gregtech.api.util.MultiblockTooltipBuilder;
 import gregtech.api.util.shutdown.ShutDownReasonRegistry;
 import gregtech.common.gui.modularui.multiblock.base.MTEMultiBlockBaseGui;
-import gregtech.common.tileentities.machines.MTEHeatSensor;
+import gregtech.common.tileentities.machines.MTEHatchHeatSensor;
 import gtPlusPlus.core.fluids.GTPPFluids;
 import gtneioreplugin.plugin.item.ItemDimensionDisplay;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
@@ -88,7 +88,7 @@ public class AdvancedInfiniteDriller extends MultiMachineBase<AdvancedInfiniteDr
     public double excessFuel = 0;
 
     public int drillTier = 0;
-    public ObjectArrayList<MTEHeatSensor> sensorHatches = new ObjectArrayList<>();
+    public ObjectArrayList<MTEHatchHeatSensor> sensorHatches = new ObjectArrayList<>();
 
     public AdvancedInfiniteDriller(int aID, String aName, String aNameRegional) {
         super(aID, aName, aNameRegional);
@@ -173,8 +173,10 @@ public class AdvancedInfiniteDriller extends MultiMachineBase<AdvancedInfiniteDr
             percent = 100.0d;
         }
 
-        for (MTEHeatSensor hatch : sensorHatches) {
-            hatch.setHeatValue((float) percent);
+        if (aBaseMetaTileEntity.isServerSide()) {
+            for (MTEHatchHeatSensor hatch : GTUtility.validMTEList(sensorHatches)) {
+                hatch.updateRedstoneOutput((float) percent);
+            }
         }
 
         super.onPostTick(aBaseMetaTileEntity, aTick);
@@ -360,7 +362,7 @@ public class AdvancedInfiniteDriller extends MultiMachineBase<AdvancedInfiniteDr
     public boolean addSensorHatchToMachineList(IGregTechTileEntity aTileEntity, int aBaseCasingIndex) {
         if (aTileEntity == null) return false;
         IMetaTileEntity aMetaTileEntity = aTileEntity.getMetaTileEntity();
-        if (aMetaTileEntity instanceof MTEHeatSensor sensor) {
+        if (aMetaTileEntity instanceof MTEHatchHeatSensor sensor) {
             sensor.updateTexture(aBaseCasingIndex);
             return this.sensorHatches.add(sensor);
         }
@@ -486,7 +488,7 @@ public class AdvancedInfiniteDriller extends MultiMachineBase<AdvancedInfiniteDr
     public enum SpecialHatchElement implements IHatchElement<AdvancedInfiniteDriller> {
 
         HeatSensor("gt.blockmachines.hatch.heatsensor.name", AdvancedInfiniteDriller::addSensorHatchToMachineList,
-            MTEHeatSensor.class) {
+            MTEHatchHeatSensor.class) {
 
             @Override
             public long count(AdvancedInfiniteDriller machine) {

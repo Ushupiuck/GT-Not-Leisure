@@ -77,8 +77,20 @@ minecraft {
     extraRunJvmArguments.addAll("-Xmx8G", "-Xms8G")
 }
 
+// Lombok must be discovered before processors that inspect generated members.
+val lombokFirst by configurations.creating {
+    isCanBeConsumed = false
+    isTransitive = false
+}
+dependencies {
+    add(lombokFirst.name, "org.projectlombok:lombok:1.18.42")
+}
 tasks.withType<JavaCompile>().configureEach {
-    options.annotationProcessorPath = configurations.annotationProcessor.get()
+    options.annotationProcessorPath = files(lombokFirst, configurations.annotationProcessor.get())
+}
+tasks.named<JavaCompile>("compileJava") {
+    // Keep complete diagnostics during the API migration, including processor discovery.
+    options.compilerArgs.addAll(listOf("-Xmaxerrs", "1000", "-XprintProcessorInfo"))
 }
 
 sourceSets.test {
