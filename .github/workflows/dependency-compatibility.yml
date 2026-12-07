@@ -5,6 +5,10 @@ on:
     branches: [dev-290]
   workflow_dispatch:
 
+concurrency:
+  group: dependency-compatibility-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -21,7 +25,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Ushupiuck/GTNLLib
-          ref: dd992ad27c63faf0d219e60ad3a977e2c15ce3f0
+          ref: ae435ecea65ec027421a68cea5f903fc0a6706f6
           path: GTNLLib-build
           fetch-depth: 0
 
