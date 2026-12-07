@@ -11,6 +11,7 @@ import com.science.gtnl.common.machine.cover.FluidCover;
 import com.science.gtnl.common.machine.cover.VoidCover;
 import com.science.gtnl.common.machine.cover.WirelessMultiEnergyCover;
 import com.science.gtnl.common.machine.cover.WirelessSteamCover;
+import com.science.gtnl.compat.cyclotron.LegacyCyclotron;
 import com.science.gtnl.compat.vmtweak.VoidMinerTweak;
 import com.science.gtnl.config.MachineConfig;
 import com.science.gtnl.loader.machine.BasicMachineLoader;
@@ -140,6 +141,7 @@ public class MachineLoader implements IContentLoader {
 
     public static void registry() {
         ScienceNotLeisure.LOG.info("GTNL Content | Registering MTE Block Machine.");
+        LegacyCyclotron.register();
         HatchLoader.registry();
         MultiblockLoader.registry();
         BasicMachineLoader.registry();

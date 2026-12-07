@@ -4,6 +4,7 @@ import static gregtech.api.util.GTRecipeBuilder.SECONDS;
 
 import com.science.gtnl.api.IRecipePool;
 import com.science.gtnl.common.material.GTNLMaterials;
+import com.science.gtnl.compat.cyclotron.LegacyCyclotron;
 import com.science.gtnl.utils.recipes.RecipeBuilder;
 
 import bartworks.system.material.WerkstoffLoader;
@@ -11,16 +12,15 @@ import gregtech.api.enums.Materials;
 import gregtech.api.enums.OrePrefixes;
 import gregtech.api.enums.TierEU;
 import gregtech.api.recipe.RecipeMap;
-import gregtech.api.recipe.RecipeMaps;
 import gregtech.api.util.GTOreDictUnificator;
 import gtPlusPlus.core.material.Particle;
 
 public class CyclotronRecipes implements IRecipePool {
 
-    public RecipeMap<?> CR = RecipeMaps.cyclotronRecipes;
-
     @Override
     public void loadRecipes() {
+        if (!LegacyCyclotron.loadRecipes()) return;
+        RecipeMap<?> CR = LegacyCyclotron.getRecipeMap();
 
         RecipeBuilder.builder()
             .itemInputs(GTOreDictUnificator.get(OrePrefixes.dust, Materials.Molybdenum, 16))

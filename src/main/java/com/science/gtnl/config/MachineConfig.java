@@ -41,6 +41,14 @@ public class MachineConfig {
     @DefaultBoolean(false)
     public static boolean enableLaserHatch = false;
 
+    @Comment({ "Restore the removed COMET Compact Cyclotron controller crafting and processing recipes during GTNH 2.10 development.",
+        "Disable after updating to the official GTNH 2.10 release. Existing controller ID 828 and its centrifuge recycling recipe remain available in either mode.",
+        "Does not change the Large Hadron Collider or disable a native upstream Cyclotron. Restart to apply." })
+    @LangKey("gtnl.gui.config.machine.enable_legacy_cyclotron")
+    @DefaultBoolean(true)
+    @RequiresMcRestart
+    public static boolean enableLegacyCyclotron = true;
+
     @Comment("Enable Purification Plant Buff, add Wireless mode and max long parallels")
     @DefaultBoolean(false)
     @RequiresMcRestart

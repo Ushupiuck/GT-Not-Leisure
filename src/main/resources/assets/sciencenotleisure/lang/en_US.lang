@@ -5247,3 +5247,6 @@ key.gtnl.majo_broom.ascend=Ascend on Broom
 key.gtnl.majo_broom.descend=Descend on Broom
 
 key.categories.gtnl=Science Not Leisure
+
+gt.recipe.cyclotron=COMET - Compact Cyclotron
+gtnl.gui.config.machine.enable_legacy_cyclotron=Restore legacy Compact Cyclotron
