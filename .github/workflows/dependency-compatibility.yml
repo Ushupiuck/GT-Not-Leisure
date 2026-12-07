@@ -25,7 +25,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: Ushupiuck/GTNLLib
-          ref: ae435ecea65ec027421a68cea5f903fc0a6706f6
+          ref: ea428819a2e4d205f447ae5f0009d883b8c96157
           path: GTNLLib-build
           fetch-depth: 0
 

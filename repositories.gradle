@@ -1,24 +1,5 @@
 // Add any additional repositories for your dependencies here.
 repositories {
-    // UniMixins 0.3.2 has an official combined dev jar on GitHub Releases,
-    // but the corresponding JitPack Maven classifier is unavailable.
-    exclusiveContent {
-        forRepository {
-            ivy {
-                name = "UniMixins GitHub releases"
-                url = uri("https://github.com/LegacyModdingMC/UniMixins/releases/download")
-                patternLayout {
-                    artifact("[revision]/+unimixins-all-1.7.10-[revision](-[classifier]).[ext]")
-                }
-                metadataSources {
-                    artifact()
-                }
-            }
-        }
-        filter {
-            includeModule("io.github.legacymoddingmc", "unimixins")
-        }
-    }
     mavenLocal()
     maven {
         url = uri("https://jitpack.io")
